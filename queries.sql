@@ -134,7 +134,10 @@ END;
 -- (9) ИНДЕКСЫ И ПЛАНЫ
 EXPLAIN (ANALYZE, BUFFERS)
 SELECT * FROM lae.emotion_events
-WHERE class_id = 'e75529b8-4a4a-41e9-8fe8-725ee9dac87f'
+WHERE class_id = '4deee592-dd8f-4c4e-8efc-50b3cb060ca7'
   AND ts BETWEEN '2025-09-05' AND '2025-10-31';
+
+CREATE INDEX idx_events_class_ts ON emotion_events(class_id, ts);
+DROP INDEX lae.idx_events_class_ts;
 
 REFRESH MATERIALIZED VIEW course_weekly_emotion_stats;

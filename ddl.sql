@@ -38,6 +38,8 @@ CREATE TABLE classes (
                          UNIQUE (course_id, class_date)
 );
 
+-- SELECT * FROM classes;
+
 CREATE TABLE enrollments (
                              student_id    uuid NOT NULL REFERENCES students(student_id) ON DELETE CASCADE,
                              course_id     uuid NOT NULL REFERENCES courses(course_id)  ON DELETE CASCADE,
@@ -74,14 +76,14 @@ CREATE TABLE audit_log (
                            created_at    timestamptz NOT NULL DEFAULT now()
 );
 
--- ---------- INDEXES (мин. 3 осмысленных) ----------
+-- ---------- INDEXES ----------
 CREATE INDEX idx_classes_course ON classes(course_id);
 CREATE INDEX idx_events_class_ts ON emotion_events(class_id, ts);
+-- DROP INDEX lae.idx_events_class_ts;
 CREATE INDEX idx_events_dominant ON emotion_events(dominant_emotion);
--- Доп.: полезно для фильтров по уверенности/источнику
 CREATE INDEX idx_events_student ON emotion_events(student_id, class_id);
 
--- top emotion (most frequent) через DISTINCT ON
+-- top emotion (most frequent)
 CREATE OR REPLACE VIEW student_session_emotions AS
 WITH base AS (
     SELECT
