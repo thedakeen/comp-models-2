@@ -1,3 +1,5 @@
+Даулет Кенес 7M06112-ТИИ
+
 ## 1) ER-диаграмма
 Сущности:
 - **students**(student_id, full_name, birthdate, gender, group_code)
